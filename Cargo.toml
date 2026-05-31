@@ -1,0 +1,19 @@
+[package]
+name = "monitoring-dns"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+libbpf-cargo = "0.26.0"
+vmlinux = { git = "https://github.com/libbpf/vmlinux.h.git", rev = "991dd4b8dfd8c9d62ce8999521b24f61d9b7fc52" }
+
+[dependencies]
+anyhow = "1.0.102"
+clap = { version = "4.5.60", default-features = false, features = ["std", "derive", "help", "usage"] }
+ctrlc = "3.5.2"
+libbpf-rs = "0.26.0"
+plain = "0.2.3"
+libc = "0.2"
+nix = { version = "0.28", default-features = false, features = ["net", "user"] }
+tracing     = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
